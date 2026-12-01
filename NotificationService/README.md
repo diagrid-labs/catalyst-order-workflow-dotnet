@@ -66,7 +66,7 @@ curl -X POST http://localhost:8081/order \
 
 ## Tech Stack
 
-- ASP.NET Core 9.0
+- ASP.NET Core 10.0
 - SignalR (WebSockets)
 - Dapr Pub/Sub
 - Vanilla JavaScript

@@ -17,6 +17,30 @@ The project features these Dapr building blocks:
  - [Service Invocation](https://docs.dapr.io/developing-applications/building-blocks/service-invocation/service-invocation-overview)
  - [State management](https://docs.dapr.io/developing-applications/building-blocks/state-management/state-management-overview)
 
+## Prerequisites
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download). `global.json` pins 10.0.400 or a later patch.
+- Docker (or Podman) and the [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli). Remove an older runtime and initialize 1.19.2:
+
+  ```bash
+  dapr uninstall
+  dapr init --runtime-version 1.19.2
+  dapr --version
+  ```
+- The [Aspire CLI](https://aspire.dev/get-started/install-cli/), pinned to 17.0.0 (an Aspire 13 CLI can't run this AppHost):
+
+  ```shell
+  curl -sSL https://aka.ms/aspire/get/install.sh | bash -s -- --version 17.0.0
+  ```
+
+  On Windows, in PowerShell:
+
+  ```powershell
+  & ([scriptblock]::Create((irm https://aka.ms/aspire/get/install.ps1))) -Version 17.0.0
+  ```
+
+The full run instructions are in [running.md](./running.md).
+
 ## Run, deploy, and release notes
 
 - Local development: use [running.md](./running.md).

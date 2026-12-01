@@ -1,8 +1,27 @@
 ## Prerequisites
 
 - A compatible [Docker](https://www.docker.com/products/docker-desktop) or [Podman](https://podman.io) installation
-- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli) and Dapr initialized locally
-- [.NET SDK](https://dotnet.microsoft.com/en-us)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download). `global.json` pins 10.0.400 or a later patch.
+- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli) 1.19, with Dapr runtime 1.19.2 initialized locally. Remove any older runtime first:
+
+  ```bash
+  dapr uninstall
+  dapr init --runtime-version 1.19.2
+  dapr --version
+  ```
+
+  `dapr --version` should report CLI 1.19.x and runtime 1.19.2.
+- The [Aspire CLI](https://aspire.dev/get-started/install-cli/), pinned to 17.0.0 (an Aspire 13 CLI can't run this AppHost). Install it with:
+
+  ```shell
+  curl -sSL https://aka.ms/aspire/get/install.sh | bash -s -- --version 17.0.0
+  ```
+
+  On Windows, in PowerShell:
+
+  ```powershell
+  & ([scriptblock]::Create((irm https://aka.ms/aspire/get/install.ps1))) -Version 17.0.0
+  ```
 
 ## Run with Aspire
 
@@ -14,8 +33,8 @@ Running Aspire projects is familiar and can be done via CLI or within your favou
   - **Local** - `http-local` - Run everything on your workstation, using local Dapr instances for all Dapr functionality.
   - **Diagrid** - `http-local-catalyst` - Run the services locally on your workstation, connecting to Diagrid for all Dapr functionality.
 
-1. Install the three prerequisites above
-2. Run `dapr init` to initialize Dapr locally
+1. Install the prerequisites above
+2. Make sure Dapr is initialized with runtime 1.19.2 (see Prerequisites)
 3. Run `docker rm dapr_redis dapr_zipkin --force` -- this cleans up some default containers we'll be replacing
 
 Finally, you can start the project either via your IDE by selecting the `http-local` run profile, or via the CLI:
