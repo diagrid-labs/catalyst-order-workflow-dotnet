@@ -11,11 +11,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.0" />
-        <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
-        <PackageReference Include="Aspire.Hosting.Valkey" Version="17.0.0" />
-        <PackageReference Include="CommunityToolkit.Aspire.Hosting.Dapr" Version="13.0.0" />
-        <PackageReference Include="Diagrid.Aspire.Hosting.Catalyst" Version="1.0.0" />
+        <PackageReference Include="Aspire.Hosting.AppHost" />
+        <PackageReference Include="Aspire.Hosting.Dotnet" />
+        <PackageReference Include="Aspire.Hosting.Valkey" />
+        <PackageReference Include="CommunityToolkit.Aspire.Hosting.Dapr" />
+        <PackageReference Include="Diagrid.Aspire.Hosting.Catalyst" />
     </ItemGroup>
 
     <ItemGroup>

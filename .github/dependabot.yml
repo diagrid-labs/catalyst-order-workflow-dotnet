@@ -1,16 +1,8 @@
 version: 2
 updates:
   - package-ecosystem: nuget
-    # The repo doesn't use central package management, so every project folder is listed.
-    # The AppHost is included so the Aspire packages stay in step.
-    directories:
-      - "/AppHost"
-      - "/Domain"
-      - "/InventoryService"
-      - "/NotificationService"
-      - "/OrderManager"
-      - "/OrderWorkflow.Tests"
-      - "/ServiceDefaults"
+    # The repo uses central package management: versions live in Directory.Packages.props at the root.
+    directory: "/"
     schedule:
       interval: weekly
     groups:
