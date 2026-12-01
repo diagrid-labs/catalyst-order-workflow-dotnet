@@ -1,6 +1,7 @@
 set -euo pipefail
 
-wget -q https://raw.githubusercontent.com/dapr/cli/master/install/install.sh -O - | /bin/bash
+# Install the Dapr CLI 1.19.1.
+wget -q https://raw.githubusercontent.com/dapr/cli/master/install/install.sh -O - | /bin/bash -s 1.19.1
 
 # Install exactly the Aspire CLI the demo is built for (Aspire 13 CLIs can't run this AppHost).
 curl -fsSL https://aka.ms/aspire/get/install.sh | bash -s -- --version 17.0.0

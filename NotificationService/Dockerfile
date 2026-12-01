@@ -4,6 +4,7 @@ EXPOSE 8083
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
+COPY ["Directory.Packages.props", "global.json", "./"]
 COPY ["NotificationService/NotificationService.csproj", "NotificationService/"]
 COPY ["ServiceDefaults/ServiceDefaults.csproj", "ServiceDefaults/"]
 COPY ["Domain/Domain.csproj", "Domain/"]

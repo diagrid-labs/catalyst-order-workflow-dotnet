@@ -4,6 +4,7 @@ EXPOSE 8080
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
+COPY ["Directory.Packages.props", "global.json", "./"]
 COPY ["InventoryService/InventoryService.csproj", "InventoryService/"]
 COPY ["Domain/Domain.csproj", "Domain/"]
 COPY ["ServiceDefaults/ServiceDefaults.csproj", "ServiceDefaults/"]
