@@ -2,6 +2,8 @@ using System.IO;
 using System.Reflection;
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
+using Aspire.Hosting.Dotnet;
+using Aspire.Hosting.Lifecycle;
 using CommunityToolkit.Aspire.Hosting.Dapr;
 using Diagrid.Aspire.Hosting.Catalyst;
 using Diagrid.Aspire.Hosting.Catalyst.ComponentSpec;
@@ -12,7 +14,7 @@ public static class AppHostExtensions
 {
     public static readonly string ExecutingPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? throw new("Where am I?");
 
-    public static void ConfigureForLocal(this IDistributedApplicationBuilder builder, IResourceBuilder<ProjectResource> orderManager, IResourceBuilder<ProjectResource> inventoryService, IResourceBuilder<ProjectResource> notificationService)
+    public static void ConfigureForLocal(this IDistributedApplicationBuilder builder, IResourceBuilder<DotnetProjectResource> orderManager, IResourceBuilder<DotnetProjectResource> inventoryService, IResourceBuilder<DotnetProjectResource> notificationService)
     {
         builder.AddDapr();
 
@@ -20,6 +22,8 @@ public static class AppHostExtensions
         var cachePassword = builder.AddParameter("cache-password", "zxczxc123", secret: true);
         var cache = builder
             .AddValkey("cache", 16379, cachePassword)
+            // The image tag is pinned to an exact version and bumped by hand (Dependabot can't see tags in C#).
+            .WithImageTag("9.2.1")
             .WithContainerName("catalyst-order-workflow-cache")
             .WithDataVolume("catalyst-order-workflow-cache-data")
         ;
@@ -55,8 +59,13 @@ public static class AppHostExtensions
             ],
         });
 
+        // Registered after the three WithDaprSidecar calls so the sidecar resources exist when the
+        // subscriber runs (see FlowDaprSidecarAnnotations.cs).
+        builder.Services.AddEventingSubscriber<FlowDaprSidecarAnnotations>();
+
         builder
-            .AddContainer("diagrid-dashboard", "ghcr.io/diagridio/diagrid-dashboard:latest")
+            // The image tag is pinned to an exact version and bumped by hand (Dependabot can't see tags in C#).
+            .AddContainer("diagrid-dashboard", "ghcr.io/diagridio/diagrid-dashboard", "0.0.4")
             .WithContainerName("catalyst-order-workflow-diagrid-dashboard")
             .WithBindMount(Path.Join(ExecutingPath, "Resources/diagrid-dashboard"), "/app/components")
             .WithEnvironment("COMPONENT_FILE", "/app/components/inventory-store-diagrid-dashboard.yaml")
@@ -69,9 +78,9 @@ public static class AppHostExtensions
 
     public static void ConfigureForCatalyst(
         this IDistributedApplicationBuilder builder,
-        IResourceBuilder<ProjectResource> orderManager,         // Order manager service from AppHost.cs
-        IResourceBuilder<ProjectResource> inventoryService,     // Inventory service from AppHost.cs
-        IResourceBuilder<ProjectResource> notificationService   // Notification service from AppHost.cs
+        IResourceBuilder<DotnetProjectResource> orderManager,         // Order manager service from AppHost.cs
+        IResourceBuilder<DotnetProjectResource> inventoryService,     // Inventory service from AppHost.cs
+        IResourceBuilder<DotnetProjectResource> notificationService   // Notification service from AppHost.cs
     )
     {
         builder

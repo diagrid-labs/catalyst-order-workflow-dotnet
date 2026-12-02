@@ -1,16 +1,13 @@
-using System;
-using Aspire.Hosting;
 using Diagrid.Labs.Catalyst.OrderWorkflow.Development.AppHost;
-using Projects;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
 var useCatalyst = Environment.GetEnvironmentVariable("USE_CATALYST") switch { "1" or "true" => true, _ => false, };
 
 // note: These are the three core services that make up this solution.
-var orderManager = builder.AddProject<OrderManager>("order-manager");
-var inventoryService = builder.AddProject<InventoryService>("inventory-service");
-var notificationService = builder.AddProject<NotificationService>("notification-service");
+var orderManager = builder.AddDotnetProject("order-manager", "../OrderManager/OrderManager.csproj");
+var inventoryService = builder.AddDotnetProject("inventory-service", "../InventoryService/InventoryService.csproj");
+var notificationService = builder.AddDotnetProject("notification-service", "../NotificationService/NotificationService.csproj");
 
 
 //

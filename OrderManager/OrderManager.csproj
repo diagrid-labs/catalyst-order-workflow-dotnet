@@ -9,10 +9,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Dapr.AspNetCore" Version="1.19.1" />
-        <PackageReference Include="Dapr.Workflow" Version="1.19.1" />
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.5" />
-        <PackageReference Include="Scalar.AspNetCore" Version="2.13.13" />
+        <PackageReference Include="Dapr.AspNetCore" />
+        <PackageReference Include="Dapr.Workflow" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+        <PackageReference Include="Microsoft.OpenApi" />
+        <PackageReference Include="Scalar.AspNetCore" />
     </ItemGroup>
 
     <ItemGroup>

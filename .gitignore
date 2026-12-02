@@ -499,3 +499,6 @@ terraform.tfvars.json
 *.auto.tfvars
 *.auto.tfvars.json
 charts/
+
+# Shared CI scripts checked out by the reusable smoke workflow
+.ci-shared/
